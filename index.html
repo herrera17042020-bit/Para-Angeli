@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Angie</title>
+<style>
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 20% -10%, #3f1e69 0%, #120a1f 50%, #06040a 100%);
+    color: #eef0ff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#rain-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+}
+
+#app {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+#bunny-duel {
+    position: fixed;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 640px;
+    height: 80px;
+    pointer-events: none;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+}
+
+.bunny {
+    font-size: 2rem;
+    animation: fight 1.3s ease-in-out infinite alternate-reverse;
+    text-shadow: 0 0 6px rgba(0,0,0,0.4);
+}
+
+.bunny-left { animation-delay: 0.05s; }
+.bunny-right { animation-delay: 0.2s; }
+
+@keyframes fight {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); }
+    40% { transform: translateY(-5px) translateX(8px) rotate(10deg); }
+    100% { transform: translateY(0) translateX(-6px) rotate(-6deg); }
+}
+
+.raindrop {
+    position: absolute;
+    top: -80px;
+    will-change: transform, opacity;
+    font-size: 1.2rem;
+    opacity: 0.9;
+    text-shadow: 0 0 8px rgba(0,0,0,0.3);
+    animation: fall linear forwards;
+}
+
+.tulipan { color: #9b5de5; }
+.corazon { color: #f72585; }
+
+.card {
+    position: relative;
+    z-index: 2;
+    max-width: 440px;
+    width: min(95%, 440px);
+    margin: auto;
+    border-radius: 22px;
+    padding: 30px 24px;
+    background: rgba(19, 12, 29, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.47);
+    backdrop-filter: blur(8px);
+    text-align: center;
+    animation: fade 0.35s ease;
+}
+
+.card.letter {
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(25, 12, 41, 0.95), rgba(57, 21, 78, 0.88));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 24px 40px rgba(8, 5, 16, 0.72);
+    padding: 32px 26px;
+    text-align: left;
+    line-height: 1.65;
+    font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.card.letter h1 {
+    margin-bottom: 14px;
+    font-size: 1.55rem;
+    color: #efd6ff;
+    text-align: center;
+}
+
+.card.letter p {
+    margin: 8px 0;
+    color: #f0eafd;
+    font-size: 1.02rem;
+}
+
+.card.letter blockquote {
+    margin: 12px 0;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.07);
+    border-left: 3px solid #ed7ff2;
+    color: #f7ebff;
+}
+
+
+h1 {
+    margin: 0 0 10px;
+    line-height: 1.2;
+    font-size: 1.65rem;
+    color: #d5b2ff;
+}
+
+p {
+    margin: 6px 0;
+    color: #cfcfdc;
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+.button-group {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+button {
+    appearance: none;
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #8325e9 0%, #a05ffb 100%);
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+    box-shadow: 0 8px 20px rgba(133, 37, 233, 0.2);
+    margin-top: 10px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(90deg, #a05ffb 0%, #ca17ed 100%);
+}
+
+button:active { transform: translateY(1px); }
+
+.button-group {
+    display: grid;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.card > button {
+    margin-top: 12px;
+}
+
+
+small {
+    display: block;
+    margin-top: 14px;
+    color: #a4acc7;
+    font-size: 0.78rem;
+}
+
+@keyframes fade {
+    from {opacity: 0; transform: translateY(8px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes pop {
+    0% { transform: scale(0.96); opacity: 0.4; }
+    60% { transform: scale(1.03); opacity: 1; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.pop {
+    animation: pop 0.35s ease;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+.flash {
+    animation: flashBg 0.5s ease;
+}
+
+@keyframes flashBg {
+    0% { background-color: #120a1f; }
+    50% { background-color: #3e1870; }
+    100% { background-color: #120a1f; }
+}
+</style>
+</head>
+<body>
+
+<div id="rain-container"></div>
+<div id="bunny-duel">
+    <div class="bunny bunny-left">🐰</div>
+    <div class="bunny bunny-right">🐰</div>
+</div>
+
+<div class="card" id="app">
+    <h1>Angie</h1>
+    <p>Hay algo que quiero que veas.</p>
+    <button onclick="start()">Continuar</button>
+</div>
+
+<script>
+const besoSinónimos = [
+    "Ese beso",
+    "Ese roce",
+    "Ese pico",
+    "Ese beso robado",
+    "Ese beso en la lluvia"
+];
+
+const opcionesIniciales = [
+    { texto: "Ese momento", accion: "beso" },
+    { texto: "La confianza", accion: "conexion" },
+    { texto: "Un cambio", accion: "detalle" }
+];
+
+function mezclar(arr) {
+    const copia = [...arr];
+    for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+}
+
+function renderCard({ titulo, contenido, subtitulo, botones = false }) {
+    const htmlSubtitulo = subtitulo ? `<p>${subtitulo}</p>` : '';
+    const htmlBotones = botones
+        ? `<div class="button-group">${crearBotones(mezclar(opcionesIniciales))}</div>`
+        : `<div class="button-group"><button onclick="next()">Seguir</button></div>`;
+
+    app.innerHTML = `
+        <div class="card">
+            <h1>${titulo}</h1>
+            <p>${contenido}</p>
+            ${htmlSubtitulo}
+            ${htmlBotones}
+            <small>Está parte es solo para ti.</small>
+        </div>`;
+}
+
+function crearBotones(opciones) {
+    return opciones
+        .map(opt => `<button onclick="${opt.accion}()">${opt.texto}</button>`)
+        .join('');
+}
+
+function startRain() {
+    const cont = document.getElementById('rain-container');
+    if (!cont) return;
+
+    setInterval(() => {
+        const tulipan = document.createElement('div');
+        const isTulip = Math.random() < 0.65;
+
+        tulipan.classList.add('raindrop', isTulip ? 'tulipan' : 'corazon');
+        tulipan.textContent = isTulip ? '🌷' : '❤️';
+        tulipan.style.left = `${Math.random() * 100}vw`;
+        tulipan.style.fontSize = `${Math.random() * 24 + 16}px`;
+        tulipan.style.animationDuration = `${Math.random() * 2 + 2.2}s`;
+        tulipan.style.opacity = `${Math.random() * 0.35 + 0.65}`;
+        tulipan.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+        cont.appendChild(tulipan);
+
+        tulipan.addEventListener('animationend', () => tulipan.remove());
+    }, 120);
+}
+
+function showCard(html) {
+    app.innerHTML = html;
+    const card = app.querySelector('.card');
+    if (card) {
+        card.classList.add('pop');
+    }
+}
+
+function start() {
+    showCard(`
+    <div class="card">
+        <p>Después de 4 meses…</p>
+        <p>¿qué fue lo más inesperado?</p>
+        <button onclick="beso()">un beso</button>
+        <button onclick="conexion()">La confianza</button>
+        <button onclick="detalle()">Un cambio</button>
+    </div>`);
+}
+
+function beso() {
+    document.body.classList.add('flash');
+    setTimeout(() => document.body.classList.remove('flash'), 500);
+
+    showCard(`
+    <div class="card">
+        <p>Fue sin planearlo.</p>
+        <p>Ni siquiera lo vimos venir.</p>
+        <h1 style="color:#e9d5ff;">En ese momento.</h1>
+        <p>me hiciste tuyo bb JAJAJAJA.</p>
+        <button onclick="next()">Seguir</button>
+    </div>`);
+}
+
+function conexion() {
+    showCard(`
+    <div class="card">
+        <p>Puedo ser tal y como soy con vos</p>
+        <p>Aunque a veces nos pique el culo pero aja.</p>
+        <p>Y eso no pasa con cualquiera.</p>
+        <button onclick="next()">Seguir</button>
+    </div>`);
+}
+
+function detalle() {
+    showCard(`
+    <div class="card">
+        <p>Me hiciste ver una de tus peliculas de fresa.</p>
+        <p>Mi año en oxford...</p>
+        <p>y fue de infiel porque me las vas a pegar con un caponeroo yo see</p>
+        <button onclick="next()">Seguir</button>
+    </div>`);
+}
+
+function next() {
+    showCard(`
+    <div class="card">
+        <p>Sea cual sea la opción…</p>
+        <p>todo lleva al mismo punto.</p>
+        <button onclick="final()">Continuar</button>
+    </div>`);
+}
+
+function final() {
+    showCard(`
+    <div class="card letter">
+        <h1>Te quiero mucho chibolona</h1>
+        <p>No somos novios pero</p>
+        <p>Siento tanta conexión que me quiero arriesgar</p>
+        <blockquote>a seguir escribiendo mi historia contigo.</blockquote>
+        <div class="button-group">
+            <button onclick="start()">Regresar</button>
+            <button onclick="start()">Reiniciar</button>
+        </div>
+        <br>
+        <p style="font-size:12px; opacity:0.6;">
+        (Y nuestra primera cita fue en una purisima o ñeh? JAJAJA )
+        </p>
+        <br>
+        <p><strong>Con amor Brandon</strong></p>
+    </div>`);
+}
+
+startRain();
+</script>
+
+</body>
+</html>
